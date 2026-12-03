@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия маникюра — запись онлайн</title>
+<meta name="description" content="Маникюр, гель-лак и педикюр. Аккуратно, стерильно, в удобное для вас время. Запись онлайн.">
+<style>
+  /* ====== НАСТРОЙКИ: меняйте цвета здесь ====== */
+  :root {
+    --accent: #c2577a;      /* основной цвет кнопок */
+    --accent-dark: #a3436a;
+    --bg: #fff8f6;          /* фон страницы */
+    --card: #ffffff;
+    --text: #2b2325;
+    --muted: #7a6d70;
+    --line: #f0e1e0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 248, 246, .92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+  nav a { margin-left: 18px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--accent); }
+
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+    transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn.ghost:hover { background: var(--accent); color: #fff; }
+
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 auto 28px; }
+  .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 48px 0; }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+
+  .prices { display: grid; gap: 14px; }
+  .price-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px;
+  }
+  .price-row .name { font-weight: 600; }
+  .price-row .desc { color: var(--muted); font-size: 14px; }
+  .price-row .cost { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 18px; }
+
+  .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .step .num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 10px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .features { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+
+  .contact {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    padding: 36px 24px; text-align: center;
+  }
+  .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 20px 0 14px; }
+  .contact .meta { color: var(--muted); font-size: 15px; }
+
+  .form {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    padding: 28px 24px; display: grid; gap: 14px; max-width: 560px;
+  }
+  .form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  .form input[type="text"], .form input[type="tel"], .form select, .form textarea {
+    font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: #fff; color: var(--text); width: 100%;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .form .consent input { margin-top: 4px; }
+  .form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+
+  footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 560px) {
+    nav a:not(.keep) { display: none; }
+    .price-row { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Nail Studio</a>
+    <nav>
+      <a href="#prices">Цены</a>
+      <a href="#how">Как записаться</a>
+      <a class="keep" href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Аккуратный маникюр<br>в удобное для вас время</h1>
+      <p>Маникюр, гель-лак и педикюр. Стерильные инструменты, спокойная атмосфера, запись за минуту.</p>
+      <div class="actions">
+        <!-- Замените ссылки на реальные: Telegram и MAX мастера -->
+        <a class="btn" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn ghost" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <p class="lead">Цены указаны за одну процедуру. Точная стоимость зависит от длины и дизайна.</p>
+      <div class="prices">
+        <div class="price-row">
+          <div><div class="name">Маникюр классический</div><div class="desc">Обработка кутикулы, форма, уход</div></div>
+          <div class="cost">2 000 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Маникюр + гель-лак</div><div class="desc">Покрытие в один цвет, стойкость до 3 недель</div></div>
+          <div class="cost">3 000 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Педикюр</div><div class="desc">Обработка стоп, покрытие по желанию</div></div>
+          <div class="cost">3 200 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="name">Снятие покрытия</div><div class="desc">Бережно, без вреда для ногтя</div></div>
+          <div class="cost">500 ₽</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Как записаться</h2>
+      <p class="lead">Три простых шага, без звонков и ожидания.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Напишите нам</h3><p>В Telegram или MAX: укажите, какую услугу хотите.</p></div>
+        <div class="step"><div class="num">2</div><h3>Выберите время</h3><p>Мы предложим свободные окна на ближайшие дни.</p></div>
+        <div class="step"><div class="num">3</div><h3>Приходите</h3><p>За день до визита пришлём напоминание.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Почему к нам возвращаются</h2>
+      <p class="lead">&nbsp;</p>
+      <ul class="features">
+        <li>Стерилизация инструментов после каждого клиента</li>
+        <li>Качественные материалы без резких запахов</li>
+        <li>Запись по времени, без очередей</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="request">
+    <div class="wrap">
+      <h2>Оставить заявку</h2>
+      <p class="lead">Заполните форму, и мы свяжемся с вами, чтобы подтвердить время.</p>
+      <!--
+        Форма отправляет заявки через бесплатный сервис Web3Forms на вашу почту.
+        Замените ВАШ_КЛЮЧ на ключ из письма от сервиса, а ВАШ-САЙТ на адрес сайта.
+      -->
+      <form class="form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="ВАШ_КЛЮЧ">
+        <input type="hidden" name="subject" value="Новая заявка с сайта">
+        <input type="hidden" name="redirect" value="https://ВАШ-САЙТ/thanks.html">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <label>Ваше имя
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 ...">
+        </label>
+        <label>Услуга
+          <select name="service" required>
+            <option value="" disabled selected>Выберите услугу</option>
+            <option>Маникюр классический</option>
+            <option>Маникюр + гель-лак</option>
+            <option>Педикюр</option>
+            <option>Снятие покрытия</option>
+          </select>
+        </label>
+        <label>Желаемая дата и время
+          <input type="text" name="when" placeholder="Например, в пятницу после 16:00">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных для связи по заявке</span>
+        </label>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Запишитесь сегодня</h2>
+        <p class="lead" style="margin-bottom:0">Ответим в течение нескольких часов.</p>
+        <div class="actions">
+          <a class="btn" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn ghost" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX</a>
+        </div>
+        <!-- Замените на реальный адрес и график -->
+        <div class="meta">Москва · пн–сб 10:00–19:00 · адрес сообщаем при записи</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Nail Studio · Демонстрационная страница</div>
+</footer>
+
+</body>
+</html>

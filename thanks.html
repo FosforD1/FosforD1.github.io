@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Спасибо за заявку — Nail Studio</title>
+<style>
+  :root {
+    --accent: #c2577a;
+    --accent-dark: #a3436a;
+    --bg: #fff8f6;
+    --card: #ffffff;
+    --text: #2b2325;
+    --muted: #7a6d70;
+    --line: #f0e1e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; }
+  .logo { font-weight: 700; letter-spacing: .02em; text-decoration: none; color: inherit; }
+
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+  .box { text-align: center; max-width: 480px; }
+  .check {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 44px; font-weight: 700;
+  }
+  h1 { font-size: 30px; margin: 0 0 10px; }
+  p { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+    transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn.ghost:hover { background: var(--accent); color: #fff; }
+
+  footer { padding: 24px 0 32px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><a class="logo" href="/">Nail Studio</a></div>
+</header>
+
+<main>
+  <div class="box">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1>Спасибо, заявка отправлена!</h1>
+    <p>Мы свяжемся с вами в ближайшее время, чтобы подтвердить дату и время визита.</p>
+    <div class="actions">
+      <!-- Если сайт лежит не в корне домена, замените "/" на нужный путь -->
+      <a class="btn" href="/">На главную</a>
+      <a class="btn ghost" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</main>
+
+<footer>© Nail Studio · Демонстрационная страница</footer>
+
+</body>
+</html>

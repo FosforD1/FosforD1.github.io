@@ -350,10 +350,11 @@
       <p class="lead">Заполните форму, и мы свяжемся с вами, чтобы подтвердить время.</p>
       <!--
         Форма отправляет заявки через бесплатный сервис Web3Forms на вашу почту.
-        Замените ВАШ_КЛЮЧ на ключ из письма от сервиса, а ВАШ-САЙТ на адрес сайта.
+        Ключ доступа (access_key) выдаёт сервис для вашей почты. Для нового клиента получите свой ключ
+        на web3forms.com и замените значение ниже, а также адрес в поле redirect.
       -->
       <form class="form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="ВАШ_КЛЮЧ">
+        <input type="hidden" name="access_key" value="7b384349-ad88-4bb9-b101-50daea706b5e">
         <input type="hidden" name="subject" value="Новая заявка с сайта">
         <input type="hidden" name="redirect" value="https://fosford1.github.io/thanks.html">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">

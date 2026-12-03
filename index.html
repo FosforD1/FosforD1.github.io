@@ -3,8 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Студия маникюра — запись онлайн</title>
-<meta name="description" content="Маникюр, гель-лак и педикюр. Аккуратно, стерильно, в удобное для вас время. Запись онлайн.">
+<title>Маникюр и педикюр в Москве, запись онлайн | Nail Studio</title>
+<meta name="description" content="Маникюр, гель-лак и педикюр в Москве. Стерильные инструменты, запись по времени без очередей. Маникюр от 2 000 ₽, заявка онлайн за минуту.">
+<!-- Замените ВАШ-САЙТ на реальный адрес сайта (например, https://nailstudio.ru) -->
+<link rel="canonical" href="https://fosford1.github.io/">
+
+<!-- Превью при отправке ссылки в соцсетях и мессенджерах -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Nail Studio">
+<meta property="og:title" content="Маникюр и педикюр в Москве, запись онлайн | Nail Studio">
+<meta property="og:description" content="Маникюр, гель-лак и педикюр. Стерильные инструменты, запись по времени без очередей.">
+<meta property="og:url" content="https://fosford1.github.io/">
+<meta property="og:image" content="https://fosford1.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nail Studio: маникюр и педикюр, запись онлайн, Москва">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Маникюр и педикюр в Москве, запись онлайн | Nail Studio">
+<meta name="twitter:description" content="Маникюр, гель-лак и педикюр. Стерильные инструменты, запись по времени без очередей.">
+<meta name="twitter:image" content="https://fosford1.github.io/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Сколько длится процедура?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Классический маникюр занимает около 1–1,5 часа, маникюр с гель-лаком около 2 часов, педикюр 1,5–2 часа. Точное время зависит от длины ногтей и выбранного дизайна."}},
+    {"@type": "Question", "name": "Как долго держится гель-лак?",
+     "acceptedAnswer": {"@type": "Answer", "text": "При нормальном уходе покрытие держится до 3 недель. Через 2–3 недели рекомендуем прийти на коррекцию или снятие."}},
+    {"@type": "Question", "name": "Как перенести или отменить запись?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Напишите нам в Telegram или MAX не позднее чем за сутки до визита, и мы подберём другое время."}},
+    {"@type": "Question", "name": "Как можно оплатить?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Оплата после процедуры: наличными или переводом по номеру телефона."}},
+    {"@type": "Question", "name": "Можно прийти со своим дизайном?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Да. Пришлите фото-референс заранее или покажите его на приёме. Также можно выбрать дизайн из раздела с примерами работ."}}
+  ]
+}
+</script>
 <style>
   /* ====== НАСТРОЙКИ: меняйте цвета здесь ====== */
   :root {
@@ -101,11 +138,59 @@
   .form .consent input { margin-top: 4px; }
   .form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 
+  .lead a, .step a { color: var(--accent); font-weight: 600; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; margin-bottom: 12px; }
+  .foot-links a { color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--accent); }
+
   footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* --- Раздел «Работы» --- */
+  .cases { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .case .pic { height: 150px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--tone, #f6e3e3); }
+  .case .pic i {
+    width: 26px; height: 56px; border-radius: 13px; background: var(--nail, #e8a5b8);
+    box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .4), inset 0 -6px 0 rgba(0, 0, 0, .06);
+  }
+  .case .pic i:nth-child(2) { height: 64px; }
+  .case .pic i:nth-child(3) { height: 70px; }
+  .case .pic i:nth-child(5) { height: 46px; }
+  .case .body { padding: 18px 20px 20px; }
+  .case h3 { margin: 0 0 10px; font-size: 18px; }
+  .case p { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .case p b { color: var(--text); }
+  .case .meta-line { margin-top: 12px; font-weight: 600; color: var(--accent); }
+
+  /* --- Вопросы и ответы --- */
+  .faq { display: grid; gap: 10px; max-width: 720px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+  .faq summary {
+    cursor: pointer; font-weight: 600; padding: 16px 0; list-style: none;
+    display: flex; justify-content: space-between; gap: 12px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 16px; color: var(--muted); }
+
+  .sticky-cta { display: none; }
 
   @media (max-width: 560px) {
     nav a:not(.keep) { display: none; }
     .price-row { flex-direction: column; gap: 4px; }
+  }
+
+  /* Закреплённая кнопка заявки на телефоне */
+  @media (max-width: 720px) {
+    body { padding-bottom: 84px; }
+    .sticky-cta {
+      display: block; position: fixed; left: 16px; right: 16px; z-index: 20; text-align: center;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 24px rgba(194, 87, 122, .35);
+      transition: transform .25s, opacity .25s;
+    }
+    .sticky-cta.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
   }
 </style>
 </head>
@@ -116,8 +201,11 @@
     <a class="logo" href="#">Nail Studio</a>
     <nav>
       <a href="#prices">Цены</a>
+      <a href="#cases">Работы</a>
       <a href="#how">Как записаться</a>
-      <a class="keep" href="#contact">Контакты</a>
+      <a href="#faq">Вопросы</a>
+      <a class="keep" href="#request">Заявка</a>
+      <a href="#contact">Контакты</a>
     </nav>
   </div>
 </header>
@@ -129,7 +217,8 @@
       <p>Маникюр, гель-лак и педикюр. Стерильные инструменты, спокойная атмосфера, запись за минуту.</p>
       <div class="actions">
         <!-- Замените ссылки на реальные: Telegram и MAX мастера -->
-        <a class="btn" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn" href="#request">Оставить заявку</a>
+        <a class="btn ghost" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
         <a class="btn ghost" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX</a>
       </div>
     </div>
@@ -138,7 +227,7 @@
   <section id="prices">
     <div class="wrap">
       <h2>Услуги и цены</h2>
-      <p class="lead">Цены указаны за одну процедуру. Точная стоимость зависит от длины и дизайна.</p>
+      <p class="lead">Цены указаны за одну процедуру. Точная стоимость зависит от длины и дизайна. <a href="#request">Записаться на услугу</a></p>
       <div class="prices">
         <div class="price-row">
           <div><div class="name">Маникюр классический</div><div class="desc">Обработка кутикулы, форма, уход</div></div>
@@ -165,7 +254,7 @@
       <h2>Как записаться</h2>
       <p class="lead">Три простых шага, без звонков и ожидания.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Напишите нам</h3><p>В Telegram или MAX: укажите, какую услугу хотите.</p></div>
+        <div class="step"><div class="num">1</div><h3>Напишите нам</h3><p><a href="#request">Оставьте заявку</a> или напишите в Telegram или MAX: укажите, какую услугу хотите.</p></div>
         <div class="step"><div class="num">2</div><h3>Выберите время</h3><p>Мы предложим свободные окна на ближайшие дни.</p></div>
         <div class="step"><div class="num">3</div><h3>Приходите</h3><p>За день до визита пришлём напоминание.</p></div>
       </div>
@@ -184,6 +273,77 @@
     </div>
   </section>
 
+  <section id="cases">
+    <div class="wrap">
+      <h2>Наши работы</h2>
+      <p class="lead">Примеры задач и того, что получилось. Не нашли свой вариант? <a href="#request">Оставьте заявку</a>, подберём дизайн.</p>
+      <!-- Это демонстрационные карточки с цветными заглушками вместо фото.
+           Для реального клиента замените блок .pic на <img src="photo1.jpg" alt="описание работы">
+           и впишите реальные задачи и результаты. -->
+      <div class="cases">
+        <article class="case">
+          <div class="pic" style="--tone:#fbe9e7;--nail:#f2c9c0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="body">
+            <h3>Нюдовый градиент</h3>
+            <p><b>Задача:</b> аккуратный маникюр на каждый день, который не отвлекает на работе.</p>
+            <p><b>Что сделали:</b> укрепили ногти гель-лаком, сделали мягкий переход от нюда к молочному.</p>
+            <p><b>Результат:</b> покрытие держится до 3 недель.</p>
+            <p class="meta-line">Маникюр + гель-лак · 3 000 ₽</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="pic" style="--tone:#f3eef7;--nail:#fdf8f5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="body">
+            <h3>Французский маникюр</h3>
+            <p><b>Задача:</b> классический образ для важного события.</p>
+            <p><b>Что сделали:</b> ровная форма «мягкий квадрат», тонкая белая линия.</p>
+            <p><b>Результат:</b> аккуратный вид без повторных правок.</p>
+            <p class="meta-line">Маникюр + гель-лак · 3 000 ₽</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="pic" style="--tone:#f5e1e6;--nail:#8e2f4c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="body">
+            <h3>Бордо с глиттером</h3>
+            <p><b>Задача:</b> яркий осенний образ.</p>
+            <p><b>Что сделали:</b> глубокий бордовый цвет и акцентный глиттер на двух ногтях.</p>
+            <p><b>Результат:</b> выразительный акцент без перегруза.</p>
+            <p class="meta-line">Маникюр + гель-лак · 3 000 ₽</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <p class="lead">Если не нашли ответ, напишите нам в Telegram или MAX.</p>
+      <div class="faq">
+        <details>
+          <summary>Сколько длится процедура?</summary>
+          <p>Классический маникюр занимает около 1–1,5 часа, маникюр с гель-лаком около 2 часов, педикюр 1,5–2 часа. Точное время зависит от длины ногтей и выбранного дизайна.</p>
+        </details>
+        <details>
+          <summary>Как долго держится гель-лак?</summary>
+          <p>При нормальном уходе покрытие держится до 3 недель. Через 2–3 недели рекомендуем прийти на коррекцию или снятие.</p>
+        </details>
+        <details>
+          <summary>Как перенести или отменить запись?</summary>
+          <p>Напишите нам в Telegram или MAX не позднее чем за сутки до визита, и мы подберём другое время.</p>
+        </details>
+        <details>
+          <summary>Как можно оплатить?</summary>
+          <p>Оплата после процедуры: наличными или переводом по номеру телефона.</p>
+        </details>
+        <details>
+          <summary>Можно прийти со своим дизайном?</summary>
+          <p>Да. Пришлите фото-референс заранее или покажите его на приёме. Также можно выбрать дизайн из раздела с примерами работ.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="request">
     <div class="wrap">
       <h2>Оставить заявку</h2>
@@ -195,7 +355,7 @@
       <form class="form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="ВАШ_КЛЮЧ">
         <input type="hidden" name="subject" value="Новая заявка с сайта">
-        <input type="hidden" name="redirect" value="https://ВАШ-САЙТ/thanks.html">
+        <input type="hidden" name="redirect" value="https://fosford1.github.io/thanks.html">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
         <label>Ваше имя
@@ -218,7 +378,7 @@
         </label>
         <label class="consent">
           <input type="checkbox" name="consent" required>
-          <span>Согласен на обработку персональных данных для связи по заявке</span>
+          <span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a> для связи по заявке</span>
         </label>
         <button class="btn" type="submit">Отправить заявку</button>
       </form>
@@ -242,8 +402,35 @@
 </main>
 
 <footer>
-  <div class="wrap">© Nail Studio · Демонстрационная страница</div>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#prices">Цены</a>
+      <a href="#cases">Работы</a>
+      <a href="#how">Как записаться</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#request">Заявка</a>
+      <a href="#contact">Контакты</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="#" data-cookie-settings>Настройки cookie</a>
+      <a href="#">Наверх ↑</a>
+    </div>
+    © Nail Studio · Демонстрационная страница
+  </div>
 </footer>
+
+<!-- Закреплённая кнопка заявки: видна только на телефоне, прячется, когда открыта форма -->
+<a class="btn sticky-cta" id="sticky-cta" href="#request">Оставить заявку</a>
+<script>
+  (function () {
+    var cta = document.getElementById('sticky-cta');
+    var form = document.getElementById('request');
+    if (!cta || !form || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      cta.classList.toggle('hide', entries[0].isIntersecting);
+    }, { threshold: 0.2 }).observe(form);
+  })();
+</script>
+<script src="analytics.js" defer></script>
 
 </body>
 </html>

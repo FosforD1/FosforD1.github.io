@@ -2,6 +2,4 @@
 User-agent: *
 Allow: /
 
-# После публикации сайта создайте карту сайта (sitemap.xml),
-# раскомментируйте строку ниже и замените адрес на свой:
-# Sitemap: https://ВАШ-САЙТ/sitemap.xml
+Sitemap: https://fosford1.github.io/sitemap.xml
